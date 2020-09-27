@@ -1,12 +1,12 @@
 # Instructions wiki!
 
-1. Locate IVBSS video on the `\\tri-spfs3` network drive based on driver-id, camera view and trip number.
-Videos are located in the `SP` folder and marked as `.bin` files. You will need server access for this step.
+1. Locate IVBSS video on the UMTRI server based on driver-id, camera view and trip number.
+Videos are located in the `\\tri-esgdb\DataE\IvbssLv\Fot` folder and marked as `.bin` files. You will need server access for this step.
 
-For example, Driver 501 and Trip Number 48 for the forward camera view can be found at:
-`\\tri-spf3\SP\501\Video\Forward_501_0048.bin`
+For example, Driver 2 and Trip Number 23 for the forward camera view can be found at:
+`\\tri-esgdb\DataE\IvbssLv\Fot\002\Video\Forward_501_0048.bin`
 
-2. Use Mich Rasulis' `MakeAviFile.exe` Windows executable to convert this customized file to standard AVI file (manual step). You will need to install the software first on a Windows machine. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Most camera views are **10 fps** with the exception of cabin video which is **2 fps**.
+2. Use Mich Rasulis' `MakeAviFile.exe` Windows executable to convert this customized file to standard AVI file (manual step). You will need to install the software first on a Windows machine. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Most camera views are **10 fps** with the exception of cabin video which is **2 fps**. Frame height and width are 240 and 720 respectively.
 
 3. Query `IndexForward` table in `SpFot` database to find closest `VideoTime` to given timestamps (centiseconds). You will need server access for this step.
 
