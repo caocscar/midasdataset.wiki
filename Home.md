@@ -6,7 +6,7 @@ Videos are located in the `\\tri-esgdb\DataE\IvbssLv\Fot` folder and marked as `
 For example, Driver 2 and Trip Number 23 for the forward camera view can be found at:
 `\\tri-esgdb\DataE\IvbssLv\Fot\002\Video\Forward_501_0048.bin`
 
-2. Use Mich Rasulis' `MakeAviFile.exe` Windows executable to convert this customized file to standard AVI file (manual step). You will need to install the software first on a Windows machine. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Most camera views are **10 fps** with the exception of cabin video which is **2 fps**. Frame height and width are 240 and 720 respectively.
+2. Use Mich Rasulis' `MakeAviFile.exe` Windows custom executable to convert this customized file to standard AVI file (manual step). Obtain software from Mich directly (mich@umich.edu). You will need to install the software first on a Windows machine. I installed it at the root folder `C:\`. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Most camera views are **10 fps** with the exception of cabin, left, right videos which are **2 fps**. Frame height and width are 240 and 720 respectively. 
 
 3. Query `IndexForward` table in `SpFot` database to find closest `VideoTime` to given timestamps (centiseconds). You will need server access for this step.
 
@@ -21,6 +21,14 @@ For example, the following command specifies a window from 779.1 to 783.7 second
 **Note**: Frame numbers will usually not align with VideoTime (cs).
 
 ## Example Calculation
-Assuming we want to get a video that corresponds to this device, trip, and camera view.
+Objective: Create a video clip that corresponds to driver=1 (device), trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
+
+1. Select the file of interest. In this example, the file is `\\tri-esgdb\DataE\IvbssLv\Fot\001\Video\Forward_001_0020.bin`. Make sure file resides in a directory that is accessible by the `MakeAviFile.exe` program. Copy file if necessary.
+2. Open the MakeAviFile program to convert the binary file. Select file/folder. Specify the frame rate and the frame height & width. Specify batch mode (or not). Specify filename name with `.avi` extension (not necessary for batch mode). Click `Create` button. TODO: Add Figure
+3. Now you should have created an AVI file that contains the entire trip.
+4. To trim the filter to an arbitrary window, we use the software [ffmpeg](https://ffmpeg.org).
+5. 
+
+
 We accomplish step 1 & 2 but converting the file <file> into an AVI file.
 
