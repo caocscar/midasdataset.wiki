@@ -28,6 +28,7 @@ Objective: Create a video clip that corresponds to driver=1 (device), trip=20, a
 3. Now you should have created an AVI file that contains the entire trip.
 4. To trim the filter to an arbitrary window, we use the software [ffmpeg](https://ffmpeg.org).
 5. 
+ffmpeg -i Cabin_001_0020.avi -ss 498.5 -to 517.5 -c copy X:\EAR\Sullivan\phone\Cabin_001_0020_50030.avi
 
 
 We accomplish step 1 & 2 but converting the file <file> into an AVI file.
