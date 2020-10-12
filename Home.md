@@ -23,7 +23,7 @@ For example, the following command specifies a window from 779.1 to 783.7 second
 ## Example Calculation
 Objective: Create a video clip that corresponds to driver=1 (device), trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
 
-1. Select the file of interest. In this example, the file is `\\tri-esgdb\DataE\IvbssLv\Fot\001\Video\Forward_001_0020.bin`. Make sure file resides in a directory that is accessible by the `MakeAviFile.exe` program. Copy file if necessary.
+1. Select the file of interest. In this example, the file is located at `\\tri-esgdb\DataE\IvbssLv\Fot\001\Video\Forward_001_0020.bin` on the UMTRI server. Make sure file resides in a directory that is accessible by the `MakeAviFile.exe` program. Copy file if necessary.
 2. Open the MakeAviFile program to convert the binary file. Select file/folder. Specify the frame rate and the frame height & width. Specify batch mode (or not). Specify filename name with `.avi` extension (not necessary for batch mode). Click `Create` button. TODO: Add Figure
 3. Now you should have created an AVI file that contains the entire trip.
 4. To trim the filter to an arbitrary window, we use the software [ffmpeg](https://ffmpeg.org).
