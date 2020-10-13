@@ -24,18 +24,26 @@ For example, the following command specifies a window from 779.1 to 783.7 second
 Objective: Create a video clip that corresponds to driver=1 (device), trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
 
 1. Select the file of interest. In this example, the file is located at `\\tri-esgdb\DataE\IvbssLv\Fot\001\Video\Forward_001_0020.bin` on the UMTRI server. Make sure file resides in a directory that is accessible by the `MakeAviFile.exe` program. Copy file if necessary.
-2. Open the MakeAviFile program to convert the binary file. Select file/folder. Specify the frame rate and the frame height & width. Specify batch mode (or not). Specify filename name with `.avi` extension (not necessary for batch mode). Click `Create` button. 
+2. Open the MakeAviFile program to convert the binary file. Select file/folder. Specify the frame rate and the frame height & width. Specify batch mode (or not). Specify filename name with `.avi` extension (not necessary for batch mode). Click `Create` button. This should create an AVI file that contains the entire trip.
 
+![screenshot of software](https://github.com/caocscar/midasdataset/blob/master/makeavifile-software.png)
 
+4. To trim the video to an arbitrary window, we use the software [ffmpeg](https://ffmpeg.org). But first, we need to look up the `CabinIndex` table on the UMTRI Server to get some additional information. Querying the driver/trip combination gives us the following results.
 
-![screenshot of software](makeavifile-software.png])
+![screenshot of SQL query](https://github.com/caocscar/midasdataset/blob/master/cabinindex.png)
 
+We can see that row 1004 is the closest frame before the start of the window and row 1029 is the closest frame before the end of the window. These correspond to `CabinCount` frames of 1004 and 1029 respectively. We see that the video starts at `CabinCount = 1` based on row 1 (this is not always the case though). `CabinCount` can be thought of as the frame number for the Cabin video.
 
-3. Now you should have created an AVI file that contains the entire trip.
-4. To trim the filter to an arbitrary window, we use the software [ffmpeg](https://ffmpeg.org).
-5. 
-ffmpeg -i Cabin_001_0020.avi -ss 498.5 -to 517.5 -c copy X:\EAR\Sullivan\phone\Cabin_001_0020_50030.avi
+Use the `ffmpeg` command in the Command Prompt or Terminal to trim the video:
 
+`ffmpeg -i Cabin_001_0020.avi -ss <starttime> -to <endtime> -c copy Cabin_001_0020_trimmed.avi`
 
-We accomplish step 1 & 2 but converting the file <file> into an AVI file.
+where 
+- `starttime` = (`CabinCount` at start of window - `CabinCount` at start of trip + 1)/fps = (1004 - 1 + 1)/2 = 502
+- `endtime` = (`CabinCount` at end of window - `CabinCount` at start of trip + 1)/fps = (1029 - 1 + 1)/2 = 514.5
+
+This results in the command
+`ffmpeg -i Cabin_001_0020.avi -ss 502 -to 514.5 -c copy Cabin_001_0020_trimmed.avi`
+
+Done!
 
