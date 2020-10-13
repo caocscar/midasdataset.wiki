@@ -21,7 +21,7 @@ For example, the following command specifies a window from 779.1 to 783.7 second
 **Note**: Frame numbers will usually not align with VideoTime (cs).
 
 ## Example Calculation
-Objective: Create a video clip that corresponds to driver=1 (device), trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
+**Objective**: Create a video clip that corresponds to driver=1, trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
 
 1. Select the file of interest. In this example, the file is located at `\\tri-esgdb\DataE\IvbssLv\Fot\001\Video\Forward_001_0020.bin` on the UMTRI server. Make sure file resides in a directory that is accessible by the `MakeAviFile.exe` program. Copy file if necessary.
 2. Open the MakeAviFile program to convert the binary file. Select file/folder. Specify the frame rate and the frame height & width. Specify batch mode (or not). Specify filename name with `.avi` extension (not necessary for batch mode). Click `Create` button. This should create an AVI file that contains the entire trip.
@@ -42,7 +42,8 @@ where
 - `starttime` = (`CabinCount` at start of window - `CabinCount` at start of trip + 1)/fps = (1004 - 1 + 1)/2 = 502
 - `endtime` = (`CabinCount` at end of window - `CabinCount` at start of trip + 1)/fps = (1029 - 1 + 1)/2 = 514.5
 
-This results in the command
+This results in the command:
+
 `ffmpeg -i Cabin_001_0020.avi -ss 502 -to 514.5 -c copy Cabin_001_0020_trimmed.avi`
 
 Done!
