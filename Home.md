@@ -4,15 +4,15 @@
 Videos are located in the `\\tri-esgdb\DataE\IvbssLv\Fot` folder and marked as `.bin` files. You will need server access for this step. Videos are divided into folders by drivers. For example, Driver 2 and Trip Number 23 for the forward camera view can be found at:
 `\\tri-esgdb\DataE\IvbssLv\Fot\002\Video\Forward_002_0023.bin`
 
-2. Use Mich Rasulis' `MakeAviFile.exe` custom executable to convert this customized file to standard AVI file (manual step). Obtain software from Mich directly (mich@umich.edu). You will need to install the software on a **Windows** machine. I installed it at the root folder `C:\`. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Forward and face videos are **10 fps** while cabin, left, right videos are **2 fps**. You should verify the frame rate in step 3 below as a sanity check. Frame height and width are 240 and 720 respectively.
+2. Use Mich Rasulis' `MakeAviFile.exe` custom program to convert this customized file to an AVI file (manual step). Obtain software from Mich directly (mich@umich.edu). You will need to install the software on a **Windows** machine. I installed it at the root folder `C:\`. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Forward and face videos are **10 fps** while cabin, left, right videos are **2 fps**. You should verify the frame rate in step 3 below as a sanity check. Frame height and width are 240 and 720 respectively.
 
 3. Query `{Cabin,Face,Forward,Left,Right}Index` table in `LvFot` database to find closest `VideoTime` to given timestamps (centiseconds). You can look at the difference between consecutive `VideoTime` to get an approximation of the frame rate. You will need server access for this step.
 
 4. Find associated `{Cabin,Face,Forward,Left,Right}Count` (frame number).
 
-5. Subtract offset (assuming it doesn't start at frame 1) to get the frame number. 
+5. Subtract offset (i.e. starting frame number which is not necessarily = 1) to get the frame number. 
 
-6. Knowing the fps and the frame number, we can specify the appropriate timeframe in seconds as the offset frame number divided by frame rate for the `ffmpeg` command. You will need to have `ffmpeg` installed beforehand.
+6. Knowing the fps and the frame number, we can specify the appropriate timeframe in seconds as the offset frame number divided by frame rate for the `ffmpeg` command. You will need to have [ffmpeg](https://ffmpeg.org/) installed beforehand.
 
 Use the `ffmpeg` command in the Command Prompt or Terminal to trim the video:
 
