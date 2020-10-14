@@ -22,6 +22,9 @@ where
 - `starttime` = (frame number at start of window - frame number at start of trip)/fps
 - `endtime` = (frame number at end of window - frame number at start of trip)/fps
 
+## Safety Pilot Videos
+Working with Safety Pilot is similar with the exception that the server where the data resides is different. The Safety Pilot videos are located at 
+
 ## Example #1 Calculation
 **Objective**: Create a video clip that corresponds to driver=1, trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
 
