@@ -38,7 +38,7 @@ Working with Safety Pilot is similar with the exception that the server where th
 
 ![screenshot of SQL query](https://github.com/caocscar/midasdataset/blob/master/cabinindex.png)
 
-We can see that `50284` is the closest `VideoTime` before the start of the window and `51533` is the closest `VideoTime` before the end of the window. These correspond to `CabinCount` frames of 1004 and 1029 respectively. We see that the video starts at `CabinCount = 1` based on row 1 (this is not always the case though). `CabinCount` can be thought of as the frame number for the Cabin video.
+We can see that `50284` is the closest `VideoTime` before the start of the window and `51533` is the closest `VideoTime` before the end of the window. These correspond to `CabinCount` frames of `1004` and `1029` respectively. We see that the video starts at `CabinCount = 1` based on row 1 (this is not always the case though). `CabinCount` can be thought of as the frame number for the Cabin video.
 
 4. Use the `ffmpeg` command in the Command Prompt or Terminal to trim the video:
 
@@ -66,7 +66,7 @@ Done!
 
 ![screenshot of SQL query](https://github.com/caocscar/midasdataset/blob/master/faceindex.png)
 
-We can see that `50317` is the closest `VideoTime` before the start of the window and `51574` is the closest `VideoTime` before the end of the window. These correspond to `FaceCount` frames of 5027 and 5152 respectively. We see that the video starts at `FaceCount = 7` based on row 1. `FaceCount` can be thought of as the frame number for the Face video.
+We can see that `50317` is the closest `VideoTime` before the start of the window and `51574` is the closest `VideoTime` before the end of the window. These correspond to `FaceCount` frames of `5027` and `5152` respectively. We see that the video starts at `FaceCount = 7` based on row 1. `FaceCount` can be thought of as the frame number for the Face video.
 
 4. Use the `ffmpeg` command in the Command Prompt or Terminal to trim the video:
 
