@@ -1,22 +1,26 @@
 # Instructions wiki!
 
 1. Locate IVBSS video on the UMTRI server based on driver-id, camera view and trip number.
-Videos are located in the `\\tri-esgdb\DataE\IvbssLv\Fot` folder and marked as `.bin` files. You will need server access for this step. For example, Driver 2 and Trip Number 23 for the forward camera view can be found at:
-`\\tri-esgdb\DataE\IvbssLv\Fot\002\Video\Forward_501_0048.bin`
+Videos are located in the `\\tri-esgdb\DataE\IvbssLv\Fot` folder and marked as `.bin` files. You will need server access for this step. Videos are divided into folders by drivers. For example, Driver 2 and Trip Number 23 for the forward camera view can be found at:
+`\\tri-esgdb\DataE\IvbssLv\Fot\002\Video\Forward_002_0023.bin`
 
-2. Use Mich Rasulis' `MakeAviFile.exe` Windows custom executable to convert this customized file to standard AVI file (manual step). Obtain software from Mich directly (mich@umich.edu). You will need to install the software first on a Windows machine. I installed it at the root folder `C:\`. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Forward and face videos are **10 fps** while cabin, left, right videos are **2 fps**. Frame height and width are 240 and 720 respectively. 
+2. Use Mich Rasulis' `MakeAviFile.exe` custom executable to convert this customized file to standard AVI file (manual step). Obtain software from Mich directly (mich@umich.edu). You will need to install the software on a **Windows** machine. I installed it at the root folder `C:\`. The program will construct an AVI file from the individual frames in the file with the timestamp you specified in fps. You can convert individual files or a folder. Forward and face videos are **10 fps** while cabin, left, right videos are **2 fps**. You should verify the frame rate in step 3 below as a sanity check. Frame height and width are 240 and 720 respectively.
 
-3. Query `{Cabin,Face,Forward,Left,Right}Index` table in `LvFot` database to find closest `VideoTime` to given timestamps (centiseconds). You will need server access for this step.
+3. Query `{Cabin,Face,Forward,Left,Right}Index` table in `LvFot` database to find closest `VideoTime` to given timestamps (centiseconds). You can look at the difference between consecutive `VideoTime` to get an approximation of the frame rate. You will need server access for this step.
 
 4. Find associated `{Cabin,Face,Forward,Left,Right}Count` (frame number).
 
-5. Subtract offset (assuming it doesn't start at frame 0) to get the frame number. 
+5. Subtract offset (assuming it doesn't start at frame 1) to get the frame number. 
 
 6. Knowing the fps and the frame number, we can specify the appropriate timeframe in seconds as the offset frame number divided by frame rate for the `ffmpeg` command. You will need to have `ffmpeg` installed beforehand.
 
-For example, the following command specifies a window from 779.1 to 783.7 seconds since we know the AVI was created at 10 fps and we are interested in frames 7791 to 7837 (which corresponds to ForwardCount 7800 and 7846, respectively). `ffmpeg -i Forward_10148_1496.avi -ss 779.1 -to 783.7 -c copy Forward_10148_1496_78180_78650.avi`
+Use the `ffmpeg` command in the Command Prompt or Terminal to trim the video:
 
-**Note**: Frame numbers will usually not align with VideoTime (cs).
+`ffmpeg -i <input-filename> -ss <starttime> -to <endtime> -c copy <output-filename>`
+
+where 
+- `starttime` = (frame number at start of window - frame number at start of trip)/fps
+- `endtime` = (frame number at end of window - frame number at start of trip)/fps
 
 ## Example #1 Calculation
 **Objective**: Create a video clip that corresponds to driver=1, trip=20, and cabin camera view between the timestamps 50330 and 51580 centiseconds from the IVBSS dataset.
@@ -37,12 +41,12 @@ We can see that `50284` is the closest `VideoTime` before the start of the windo
 `ffmpeg -i <input-filename> -ss <starttime> -to <endtime> -c copy <output-filename>`
 
 where 
-- `starttime` = (`CabinCount` at start of window - `CabinCount` at start of trip + 1)/fps = (1004 - 1 + 1)/2 = 502
-- `endtime` = (`CabinCount` at end of window - `CabinCount` at start of trip + 1)/fps = (1029 - 1 + 1)/2 = 514.5
+- `starttime` = (`CabinCount` at start of window - `CabinCount` at start of trip)/fps = (1004 - 1)/2 = 501.5
+- `endtime` = (`CabinCount` at end of window - `CabinCount` at start of trip)/fps = (1029 - 1)/2 = 514.0
 
 This results in the command:
 
-`ffmpeg -i Cabin_001_0020.avi -ss 502 -to 514.5 -c copy Cabin_001_0020_trimmed.avi`
+`ffmpeg -i Cabin_001_0020.avi -ss 501.5 -to 514 -c copy Cabin_001_0020_trimmed.avi`
 
 Done!
 
@@ -52,7 +56,7 @@ Done!
 1. Select the file of interest. In this example, the file is located on the UMTRI server at 
 `\\tri-esgdb\DataE\IvbssLv\Fot\001\Video\Face_001_0020.bin`.
 
-2. Create the AVI video at a frame rate of 10fps.
+2. Create the AVI video at a frame rate of 10 fps.
 
 3. We need to look up the `FaceIndex` table on the UMTRI Server to get some additional information. Querying the driver/trip combination gives us the following results.
 
@@ -65,11 +69,11 @@ We can see that `50317` is the closest `VideoTime` before the start of the windo
 `ffmpeg -i <input-filename> -ss <starttime> -to <endtime> -c copy <output-filename>`
 
 where 
-- `starttime` = (`FaceCount` at start of window - `FaceCount` at start of trip + 1)/fps = (5027 - 7 + 1)/10 = 502.1
-- `endtime` = (`FaceCount` at end of window - `FaceCount` at start of trip + 1)/fps = (5152 - 7 + 1)/10 = 514.6
+- `starttime` = (`FaceCount` at start of window - `FaceCount` at start of trip)/fps = (5027 - 7)/10 = 502.0
+- `endtime` = (`FaceCount` at end of window - `FaceCount` at start of trip)/fps = (5152 - 7)/10 = 514.5
 
 This results in the command:
 
-`ffmpeg -i Face_001_0020.avi -ss 502.1 -to 514.6 -c copy Face_001_0020_trimmed.avi`
+`ffmpeg -i Face_001_0020.avi -ss 502 -to 514.5 -c copy Face_001_0020_trimmed.avi`
 
 **Note**: Notice how the times for the two examples are very similar even though the frame numbers are very different for the two camera views.
